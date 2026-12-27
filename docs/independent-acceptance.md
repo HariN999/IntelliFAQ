@@ -2,11 +2,13 @@
 
 A first-time user or developer who did not implement IntelliFAQ should run this checklist using the official published release assets and public documentation alone (no repository clone required). Record results in [issue #123](https://github.com/HariN999/IntelliFAQ/issues/123). **Never share passwords, JWTs, MongoDB credentials, private `.env` contents, full database URIs, or private visitor questions.**
 
-**Current release status:**
+**Release and acceptance status (2026-12-27):**
 
-- **Published prerelease:** [`v1.0.0-rc.1`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0-rc.1) (`ghcr.io/harin999/intellifaq:1.0.0-rc.1`, digest `sha256:f4f5179a6a85bbfd0d3e21cc230429098a43211f97c9002954ede9cab79c5156`).
+- **Official stable release:** [`v1.0.0`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0) (`ghcr.io/harin999/intellifaq:1.0.0`). Independent installation and verification were reported complete by the maintainer; [issue #123](https://github.com/HariN999/IntelliFAQ/issues/123) was closed as completed. The issue's public thread does not contain independent tester logs or hardware details, so this document does not independently certify particular environments.
+
+- **Historical prerelease:** [`v1.0.0-rc.1`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0-rc.1) (`ghcr.io/harin999/intellifaq:1.0.0-rc.1`, digest `sha256:f4f5179a6a85bbfd0d3e21cc230429098a43211f97c9002954ede9cab79c5156`).
 - **Supporting Windows AMD64 test:** Real-user end-to-end testing of `v1.0.0-rc.1` succeeded on Windows AMD64 (Docker Desktop `4.103.0`, Docker Engine `29.10.2`), including clean install, setup, FAQ search, floating/inline widgets, password reset, backup/checksum, and isolated restore into a second installation on port `8081`.
-- **Remaining gate:** Windows user testing is supporting evidence, **not** a substitute for independent **Linux AMD64** human acceptance and optional public HTTPS verification. Record the exact release tag (`v1.0.0-rc.2` once published, or newer) and image digest you test below. **Leave issue #123 open** until independent acceptance criteria are met.
+- **Historical context:** The original checklist required independent Linux AMD64 acceptance. Windows tests are additional supporting evidence, not proof of native Linux testing. Public deployment HTTPS verification is infrastructure-specific and is not asserted here.
 
 **Prerequisites:** Clean **Linux AMD64** host with Docker Engine, **Docker Compose 2.30+**, at least **4 GiB RAM** available to Docker (2 vCPU / 4 GiB is an unverified pilot estimate; 8 GiB gives more headroom), sufficient disk for the ~2.3 GB image and MongoDB volume, `curl`, `sha256sum`, and a modern desktop browser. No Git clone, Python, Node.js, OpenSSL, `gh` CLI, or paid AI API key is required.
 

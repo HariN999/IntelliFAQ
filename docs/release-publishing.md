@@ -2,7 +2,7 @@
 
 This document describes the maintainer-controlled publishing process for `ghcr.io/harin999/intellifaq` and official GitHub Releases via [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 
-> **Status:** The publishing workflow and packaging script are implemented; **no public GHCR image, remote tag, or GitHub Release has been published yet.**
+> **Status (2026-12-27):** Official stable [**v1.0.0**](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0) has been published from `bb21c12d8f1cb7371817df4c81a330d1500f0158` using this workflow, with the five standard release assets. RC.1 and RC.2 remain available. The steps below document the repeatable publishing process and the historical first-release procedure; they are not instructions to re-publish an existing immutable tag.
 
 ## One-Time GitHub Repository Prerequisites
 
@@ -65,13 +65,13 @@ The `publish` job authenticates to GHCR via a temporary `0600` authfile (`--pass
 
 Set the GHCR package visibility to **Public** after this first push, then complete the anonymous public verification below.
 
-### 3. Promote to Stable (`v1.0.0`)
+### 3. Stable Publication (`v1.0.0` — completed)
 
-Only after `v1.0.0-rc.1` passes anonymous public verification and independent human acceptance (issue `#123`):
+Stable `v1.0.0` was published on 2026-12-27 after release-candidate validation and the maintainer's independent-acceptance confirmation ([issue #123](https://github.com/HariN999/IntelliFAQ/issues/123), closed). The following is the historical first-stable procedure, **not** a command to dispatch again for the existing tag:
 
 1. Dispatch **Actions → Release distribution (manual)** with `version: v1.0.0`, `source_ref: <exact-40-char-main-sha>`, `mode: publish-stable`, `confirm_version: v1.0.0`.
 2. Re-run anonymous public verification against `v1.0.0`.
-3. Only after `v1.0.0` is publicly verified, remove the "not published yet" notice from `README.md` and `website/docs/#quick-start`.
+3. Update `README.md`, `website/docs/#quick-start`, and the product website to show the stable release (completed as a post-release documentation closeout).
 
 ## Anonymous Public Verification Plan (Post-Publication)
 
@@ -80,8 +80,8 @@ Execute on a **clean Linux AMD64 host** with no repository clone, no GitHub auth
 ```bash
 docker logout ghcr.io 2>/dev/null || true
 mkdir intellifaq && cd intellifaq
-curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/compose.yaml
-curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/SHA256SUMS
+curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml
+curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/SHA256SUMS
 grep '  compose\.yaml$' SHA256SUMS | sha256sum -c -
 docker compose run --rm setup
 docker compose up -d --wait
@@ -92,9 +92,9 @@ Confirm:
 
 - Image pulls anonymously without authentication.
 - Pulled manifest digest matches `Image Digest:` in `RELEASE-INFO.txt`.
-- Installed version shows `v1.0.0-rc.1` (**Release candidate** badge) in Settings.
+- Installed version shows `v1.0.0` (**Stable release**) in Settings.
 - Creating a project, publishing an FAQ, floating/inline embeds, backup, restore, and `reset-password` all succeed.
-- Repeat with `v1.0.0` once promoted.
+- The current image and downloaded release assets must match the exact public `v1.0.0` manifest digest and checksums; never move a released tag.
 
 ## Interrupted Publication Recovery
 

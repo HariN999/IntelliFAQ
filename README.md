@@ -10,7 +10,7 @@ No subscriptions. No telemetry. No mandatory cloud services. No paid AI APIs.
 
 ## Release Availability
 
-> **Preview status:** Release candidate [`v1.0.0-rc.1`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0-rc.1) is published as a prerelease (`ghcr.io/harin999/intellifaq:1.0.0-rc.1`) and has been end-to-end tested on Windows AMD64 (Docker Desktop). The stable **`v1.0.0`** release is **not published yet** pending independent Linux AMD64 acceptance ([issue #123](https://github.com/HariN999/IntelliFAQ/issues/123)).
+> **Stable release:** [**IntelliFAQ v1.0.0**](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0) is publicly available as a free, MIT-licensed, self-hosted Docker release for Linux AMD64 (including Windows Docker Desktop with Linux containers). Image: `ghcr.io/harin999/intellifaq:1.0.0`. Release candidates remain available for historical testing. Independent installation acceptance [#123](https://github.com/HariN999/IntelliFAQ/issues/123) is closed based on the maintainer’s confirmation.
 
 ## Features
 
@@ -23,13 +23,13 @@ No subscriptions. No telemetry. No mandatory cloud services. No paid AI APIs.
 
 ## Quick Start
 
-Install using only Docker Engine / Docker Desktop (Linux containers, Compose 2.30+)—no Git clone, Python, Node.js, OpenSSL, or `gh` required. Substitute the release tag you are installing (for example `v1.0.0-rc.1` for the current prerelease, or `v1.0.0` once published).
+Install using only Docker Engine / Docker Desktop (Linux containers, Compose 2.30+)—no Git clone, Python, Node.js, OpenSSL, or `gh` required. Use the pinned stable `v1.0.0` release asset below; future versions require a deliberate manual upgrade.
 
 ### Linux AMD64 (Bash)
 
 ```bash
 mkdir intellifaq && cd intellifaq
-curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/compose.yaml
+curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml
 docker compose run --rm setup
 docker compose up -d --wait
 ```
@@ -43,7 +43,7 @@ docker compose up -d --wait
 ```powershell
 mkdir intellifaq
 cd intellifaq
-Invoke-WebRequest -Uri "https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/compose.yaml" -OutFile "compose.yaml"
+Invoke-WebRequest -Uri "https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml" -OutFile "compose.yaml"
 docker compose run --rm setup
 docker compose up -d --wait
 ```

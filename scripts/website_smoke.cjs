@@ -89,7 +89,9 @@ test("homepage and documentation work on desktop, tablet and mobile", async t =>
   const readme = await readFile(path.join(__dirname, "../README.md"), "utf8");
   const commands = readme.match(/^## Quick Start[^\n]*\n[\s\S]*?^```bash\n([\s\S]*?)\n```/m);
   assert.ok(commands, "README Quick Start shell instructions");
-  assert.match(readme, /not published yet/i, "README must clearly mark official release assets as pending");
+  assert.match(readme, /Stable release:[^\n]*v1\.0\.0/i, "README must identify the published stable release");
+  assert.match(commands[1], /releases\/download\/v1\.0\.0\/compose\.yaml/, "README must install official stable assets");
+  assert.doesNotMatch(commands[1], /-rc\./, "README default Quick Start must not install prereleases");
   assert.match(commands[1], /docker compose run --rm setup/, "README must document interactive setup");
   assert.match(commands[1], /docker compose up -d --wait/, "README must document compose startup");
   const renderedSetup = await page.locator(".docs-code code").first().textContent();

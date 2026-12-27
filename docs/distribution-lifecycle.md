@@ -1,6 +1,6 @@
 # Distribution Installation & Maintenance Lifecycle (Technical Guide)
 
-> **Status:** Prerelease [`v1.0.0-rc.1`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0-rc.1) (`ghcr.io/harin999/intellifaq:1.0.0-rc.1`) is published and was end-to-end tested on Windows AMD64 (Docker Desktop). Stable `v1.0.0` is pending independent Linux AMD64 acceptance ([issue #123](https://github.com/HariN999/IntelliFAQ/issues/123)). See [`updates.md`](updates.md) and [`release-publishing.md`](release-publishing.md).
+> **Status:** Stable [**v1.0.0**](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0) (`ghcr.io/harin999/intellifaq:1.0.0`, Linux AMD64) is publicly released. Independent acceptance [#123](https://github.com/HariN999/IntelliFAQ/issues/123) is closed on maintainer confirmation. Public HTTPS hosting remains deployment-specific; see [`staging-https.md`](staging-https.md).
 
 ## Files
 
@@ -24,12 +24,11 @@ intellifaq/
 
 Database records reside in the persistent Docker volume `<compose-project>_mongo-data`.
 
-## First-Time Installation (local candidate image)
+## First-Time Installation (official stable release)
 
 ```bash
 mkdir -p intellifaq && cd intellifaq
-cp /path/to/deploy/release/compose.yaml .
-export INTELLIFAQ_IMAGE=intellifaq:pr1-candidate   # omit once published in PR 3
+curl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml
 docker compose run --rm setup
 docker compose up -d --wait
 ```
@@ -125,4 +124,4 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --wait
 - Local Compose E2E suite: `python3 backend/tests/verify_release_compose.py`
 - Unit suite: `python -m unittest tests.test_setup_container tests.test_local_settings`
 - Compose compatibility: uses only Compose Spec fields supported in **Compose 2.30+** (note: `depends_on: !reset []` in `compose.external.yaml` requires Compose `2.24+`).
-- Windows AMD64 real-user test completed on `v1.0.0-rc.1` (Docker Desktop `4.103.0`, Docker Engine `29.10.2`); independent Linux AMD64 human acceptance and public HTTPS verification remain open under [issue #123](https://github.com/HariN999/IntelliFAQ/issues/123).
+- Windows AMD64 real-user testing passed for `v1.0.0-rc.1`, and a fresh live Windows installation was run for `v1.0.0-rc.2`. Independent installation/recovery issue [#123](https://github.com/HariN999/IntelliFAQ/issues/123) was closed on maintainer confirmation. No separate public-host HTTPS verification is claimed here; follow the deployment-specific checklist in [`staging-https.md`](staging-https.md).

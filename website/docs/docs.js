@@ -43,16 +43,16 @@
         {
           id: "release-status",
           h: "Prerequisites & release availability",
-          html: `<div class="docs-callout"><strong>Release availability:</strong> Prerelease <a href="https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0-rc.1"><code>v1.0.0-rc.1</code></a> (<code>ghcr.io/harin999/intellifaq:1.0.0-rc.1</code>) is published and end-to-end tested on Windows AMD64 (Docker Desktop). Official stable <code>v1.0.0</code> is not published yet pending independent Linux AMD64 acceptance (<a href="https://github.com/HariN999/IntelliFAQ/issues/123">issue #123</a>).</div>
+          html: `<div class="docs-callout"><strong>Release availability:</strong> Stable <a href="https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0"><code>v1.0.0</code></a> is officially published (<code>ghcr.io/harin999/intellifaq:1.0.0</code>, Linux AMD64). Independent acceptance <a href="https://github.com/HariN999/IntelliFAQ/issues/123">#123</a> is closed on maintainer confirmation. Older release candidates are retained for reproducibility.</div>
 <p>Official release users need only Docker Engine / Docker Desktop (Linux containers) and Docker Compose 2.30 or later—no Git clone, Python, Node.js, OpenSSL, or GitHub CLI is required. Verify prerequisites with <code>docker version</code> and <code>docker compose version</code>.</p>`,
         },
         {
           id: "setup-and-start",
           h: "Linux AMD64 installation (Bash)",
-          html: `<p>Create an installation directory, download <code>compose.yaml</code> from the published GitHub Release (replace <code>v1.0.0-rc.1</code> with <code>v1.0.0</code> once stable is released), run interactive setup, then start IntelliFAQ.</p>`,
+          html: `<p>Create an installation directory, download <code>compose.yaml</code> from the published GitHub Release (currently <code>v1.0.0</code>), run interactive setup, then start IntelliFAQ.</p>`,
           code: {
             lang: "bash",
-            body: `mkdir intellifaq && cd intellifaq\ncurl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/compose.yaml\ndocker compose run --rm setup\ndocker compose up -d --wait`,
+            body: `mkdir intellifaq && cd intellifaq\ncurl -fLO https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml\ndocker compose run --rm setup\ndocker compose up -d --wait`,
           },
           after: `<p>During setup, enter an admin username (press Enter for <code>admin</code>) and a password of <strong>at least 12 characters</strong> (typing is hidden, so no characters appear), then confirm it. IntelliFAQ becomes ready only after <code>docker compose up -d --wait</code> finishes with both <code>app</code> and <code>mongo</code> healthy—not immediately after setup.</p>
 <p>Open <code>http://localhost:8080/</code> (which redirects to <code>/admin/</code>), sign in, create your first project, and publish your first FAQ. For remote deployments, use your server’s actual <strong>HTTPS</strong> address.</p>`,
@@ -63,7 +63,7 @@
           html: `<p>Install Docker Desktop, switch to <strong>Linux containers</strong> mode, and confirm <code>docker version</code> and <code>docker compose version</code> succeed. Then run these PowerShell commands (do not paste shell commands into the interactive username prompt):</p>`,
           code: {
             lang: "powershell",
-            body: `mkdir intellifaq\ncd intellifaq\nInvoke-WebRequest -Uri "https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0-rc.1/compose.yaml" -OutFile "compose.yaml"\ndocker compose run --rm setup\ndocker compose up -d --wait`,
+            body: `mkdir intellifaq\ncd intellifaq\nInvoke-WebRequest -Uri "https://github.com/HariN999/IntelliFAQ/releases/download/v1.0.0/compose.yaml" -OutFile "compose.yaml"\ndocker compose run --rm setup\ndocker compose up -d --wait`,
           },
           after: `<p>Interactive prompts (separate from PowerShell commands): enter your username (or press Enter for <code>admin</code>), enter a hidden password (<strong>minimum 12 characters</strong>), and re-type it to confirm. Once <code>docker compose up -d --wait</code> completes, open <code>http://localhost:8080/</code> (redirects to <code>/admin/</code>).</p>`,
         },

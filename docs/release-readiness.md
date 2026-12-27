@@ -1,6 +1,6 @@
 # Release Readiness
 
-Authoritative status snapshot for IntelliFAQ prior to its next stable release. Historical `v1.0.0` (`8f0e449`, February 2026) is preserved; the next release version tag will be selected separately after final hosted release validation, target-infrastructure TLS checks (if applicable), and independent human acceptance complete.
+**Historical engineering snapshot (Stage 6, before the official release).** This document preserves earlier test evidence and outstanding gates *as they stood at that time*; it is not the current release-status authority. Official stable [`v1.0.0`](https://github.com/HariN999/IntelliFAQ/releases/tag/v1.0.0) was published on 2026-12-27 from `bb21c12d8f1cb7371817df4c81a330d1500f0158`. For current installation instructions see the [README](../README.md) and [distribution guide](distribution-lifecycle.md). Issue [#123](https://github.com/HariN999/IntelliFAQ/issues/123) is closed on the maintainer's report; the original tester evidence is not reproduced in this snapshot.
 
 **Verified baseline:** PR `#173` merged to `main` as `edefe0c0ade5b3efe04348427f10f9fad5abeab4` (tree `d676350466a7d40b74c1cc9d78c3d0591538d660`, matching approved candidate head `0a9614e00a37e0a4a0d1c935545555ed76a2e932`). Stage 5 PR CI [`51564365956`](https://github.com/HariN999/IntelliFAQ/actions/runs/51564365956) and merge push CI [`51574178760`](https://github.com/HariN999/IntelliFAQ/actions/runs/51574178760) (`secret-scan`, `changes`, `backend`, `website`) both passed.
 
@@ -43,13 +43,13 @@ Authoritative status snapshot for IntelliFAQ prior to its next stable release. H
 - **Performance comparison caveats:** Local Stage 6 validation ran on Apple Silicon (`arm64` Docker Desktop); native Linux AMD64 `benchmarks/staging_performance.py` and `benchmarks/compare_retrieval.py` require a native Linux AMD64 runner (`workflow_dispatch`).
 - **Legacy `GET /admin/protected`:** Retained as a harmless authenticated token check to avoid an unnecessary breaking API change.
 
-## Remaining Release Blockers
+## Historical Remaining Release Blockers (at time of Stage 6 snapshot)
 
 1. **Full hosted release CI (`workflow_dispatch`)** on the final Stage 6 candidate commit (verifying updated `benchmarks/staging_performance.py`, `benchmarks/compare_retrieval.py`, extended `upgrade_rehearsal.sh`, `widget_accessibility.cjs`, `distribution` with `skopeo`, and `html / html-browser` with `certutil` on native Linux AMD64).
 2. **Independent human acceptance rehearsal** on a clean Linux AMD64 host ([Issue `#123`](https://github.com/HariN999/IntelliFAQ/issues/123), [`docs/independent-acceptance.md`](independent-acceptance.md)).
 3. **Target-infrastructure TLS and reverse-proxy verification** once a deployment host/domain is selected and authorized (checklist in [`docs/staging-https.md`](staging-https.md)).
 
-## Open Issue Reconciliation
+## Historical Open Issue Reconciliation (at time of Stage 6 snapshot)
 
 Recommendations only — no issues have been closed automatically:
 
